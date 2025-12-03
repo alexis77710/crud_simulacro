@@ -1,0 +1,34 @@
+<div class="card">
+    <h2>Registrar Nuevo</h2>
+
+    @if(status == 'success'){
+        <div class="alerta exito">¡Guardado correctamente!</div>
+    }
+    @if(status == 'failed'){
+        <div class="alerta error">Error al guardar.</div>
+    }
+
+    <form #f="ngForm" (ngSubmit)="onSubmit(f)">
+        
+        <div class="campo">
+            <label>Nombre:</label>
+            <input type="text" name="nombre" #nombre="ngModel" [(ngModel)]="objeto.nombre" required>
+            @if(nombre.touched && !nombre.valid){
+                <span class="error-msg">El nombre es obligatorio</span>
+            }
+        </div>
+
+        <div class="campo">
+            <label>Descripción:</label>
+            <textarea name="descripcion" [(ngModel)]="objeto.descripcion"></textarea>
+        </div>
+
+        <div class="campo">
+            <label>Imagen:</label>
+            <input type="file" (change)="onFile($event)">
+        </div>
+
+        <button type="submit" [disabled]="!f.valid">GUARDAR DATOS</button>
+
+    </form>
+</div>
